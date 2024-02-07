@@ -22,11 +22,13 @@ Now run the script file to install basic packages required for building the imag
 Note : this script was tested for Ubuntu 20.04. You may have to manually install packages if Ubuntu 20.04 is not your distribution. 
 
 $ sudo ./install_prerequisites.sh 
+
 $ cd ../
 
 > Create yocto build directory
 
 $ cd poky
+
 $ source oe-init-build-env ../build
 
 Add calixto-bsp (meta-calixto-ti)layer to yocto build configuration. Append file conf/bblayers.conf like shown below (Here a sample path of bsp layer is given, User should add the path where calixto bsp layer(meta-calixto-ti) is cloned in their machine)
@@ -46,7 +48,9 @@ $ cd ../
 > Building sample image,
 
 $ make clean
-$ make calixto_versa256_defconfig
+
+$ make am335x_versa_nxt256_defconfig
+
 $ make
 
 ## Output Image Location
