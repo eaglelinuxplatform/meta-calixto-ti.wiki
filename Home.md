@@ -8,7 +8,7 @@ This Wiki Page will guide you through the following:
 - Building applications for the Calixto SOM
 
 Currently, Calixto supports the following System-on-Modules (SOMs) on Yocto:
-- [AM335X-VERSA-NXT-SOM](https://github.com/eaglelinuxplatform/meta-calixto-ti)
+- [AM335X-VERSA-NXT-SOM](https://github.com/eaglelinuxplatform/meta-calixto-ti/wiki/AM335X%E2%80%90VERSA%E2%80%90NXT%E2%80%90SOM)
        
 Visit the website to explore all the features of our products: 
 - [Calixto Products](https://www.calixtosystems.com/?product_cat=system-on-module-powerful-faster-to-market)
