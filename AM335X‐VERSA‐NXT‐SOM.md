@@ -4,54 +4,61 @@ Host machine running a GNU/Linux OS preferably Ubuntu 22.04
 
 > Please ensure you have git installed in your host machine
 
-$ sudo apt-get install git
+     $ sudo apt-get install git
 
 > Clone the yocto buildsystem into your host system.
 
-$ git clone -b kirkstone git://git.yoctoproject.org/poky.git
+     $ cd /home/{USER}/                       #USER -- user name of the host machine
+
+     $ mkdir calixto_workdir
+
+     $ cd calixto_workdir
+
+     $ git clone -b kirkstone git://git.yoctoproject.org/poky.git
 
 > Now clone calixto BSP layer
 
-$ git clone -b kirkstone  https://github.com/eaglelinuxplatform/meta-calixto-ti.git
+     $ git clone -b kirkstone  https://github.com/eaglelinuxplatform/meta-calixto-ti.git
 
 > Enter into calixto directory
 
-$ cd meta-calixto-ti
+     $ cd meta-calixto-ti
 
 Now run the script file to install basic packages required for building the images.
-Note : this script was tested for Ubuntu 20.04. You may have to manually install packages if Ubuntu 20.04 is not your distribution. 
+> [!Note]
+> this script was tested for Ubuntu 20.04. You may have to manually install packages if Ubuntu 20.04 is not your distribution. 
 
-$ sudo ./install_prerequisites.sh 
+     $ sudo ./install_prerequisites.sh 
 
-$ cd ../
+     $ cd ../
 
 > Create yocto build directory
 
-$ cd poky
+     $ cd poky
 
-$ source oe-init-build-env ../build
+     $ source oe-init-build-env ../build
 
 Add calixto-bsp (meta-calixto-ti)layer to yocto build configuration. Append file conf/bblayers.conf like shown below (Here a sample path of bsp layer is given, User should add the path where calixto bsp layer(meta-calixto-ti) is cloned in their machine)
 
-$ BBLAYERS += "/home/user/yocto/meta-calixto-ti"
+     $ BBLAYERS += "/home/user/yocto/meta-calixto-ti"
 
 > Configure MACHINE for which image has to build. Append file conf/local.conf like shown below
 
-$ MACHINE = "am335x-versa-nxt256"
+     $ MACHINE = "am335x-versa-nxt256"
 
 > Come out of build directory
 
-$ cd ../
+     $ cd ../
 
 ## Building
 
 > Building sample image,
 
-$ make clean
+     $ make clean
 
-$ make am335x_versa_nxt256_defconfig
+     $ make am335x_versa_nxt256_defconfig
 
-$ make
+     $ make
 
 ## Output Image Location
 
@@ -60,74 +67,83 @@ The Images for Versa with DDR 256 SOM will be in following directory calixto-ima
 ## Booting
 
 ### SD Card
-	- First check whether following files are in the output directory
-	
-		-  create-sdcard-boot.sh
-		-  MLO
-		-  MLO.byteswap
-		-  u-boot.img
-		-  rootfs.tar
 
-$ ls calixto-images/versa256/buildroot-image/SD_Card/
+- First check whether following files are in the output directory
 	
-	- Insert SD Card in to the host system and prepare sd card
+  -  create-sdcard-boot.sh
 
-$ cd calixto-images/versa256/buildroot-image/SD_Card
-$ ./create-sdcard-boot.sh
-$ cd -
-	- Now insert the same SD Card to the slot in the board, power ONs
+  -  MLO
+
+  -  MLO.byteswap
+
+  -  u-boot.img
+
+  -  rootfs.tar
+
+
+         $ ls calixto-images/versa256/buildroot-image/SD_Card/
+	
+- Insert SD Card in to the host system and prepare sd card
+
+         $ cd calixto-images/versa256/buildroot-image/SD_Card
+
+         $ ./create-sdcard-boot.sh
+
+         $ cd -
+
+- Now insert the same SD Card to the slot in the board, power ONs
 
 ### eMMC
 
 Inorder to use built in eMMC as rootfs location, first it has to flashed. The image can either be flashed after booting from SD Card. In situation where one doesn't have SD Card slot built in to their custom board, the image also can be flashed through ethernet.
 
-   - Flashing Image from SD Card
+- Flashing Image from SD Card
 
-        Boot from SD Card as described in the previous section. Then run following script in the target board.
+    Boot from SD Card as described in the previous section. Then run following script in the target board.
 
-        root@versa-nxt:~# cd /etc/
-        root@versa-nxt:/etc# ./flash_emmc.sh
+          root@versa-nxt:~# cd /etc/
+          root@versa-nxt:/etc# ./flash_emmc.sh
 
-        After completion of flashing, Power OFF, Remove SD Card and Power ON 
+    After completion of flashing, Power OFF, Remove SD Card and Power ON 
 
-    - Flashing Image from Ethernet
+- Flashing Image from Ethernet
 
-             - On target set to boot from ethernet for flashing
+    - On target set to boot from ethernet for flashing
 
-                 root@versa-nxt:~# fw_setenv boot_targets flasher
+          root@versa-nxt:~# fw_setenv boot_targets flasher
 
-                It can be set from u-boot prompt by
+      It can be set from u-boot prompt by
 
-                 U-Boot# setenv boot_targets flasher
-                 U-Boot# saveenv
-                 U-Boot# boot
+          U-Boot# setenv boot_targets flasher
+          U-Boot# saveenv
+          U-Boot# boot
 
-            - Setup a tftp Server in the host machine
-            - Change ethernet IPv4 Settings in the host machine
+      - Setup a tftp Server in the host machine
+      - Change ethernet IPv4 Settings in the host machine
 
-                Open Network Connections Window(Go to VPN Connections->Configure VPN)
+          Open Network Connections Window(Go to VPN Connections->Configure VPN)
 
-                Edit Wired Connection 1 (Ethernet->Wired Connection 1->Edit)
+          Edit Wired Connection 1 (Ethernet->Wired Connection 1->Edit)
 
-                Change Method in IPv4 Setting as Shared to Other Computers and Save 
+          Change Method in IPv4 Setting as Shared to Other Computers and Save 
 
-            - Restart the host machine
+      - Restart the host machine
 
-            - Ensure following files are in the output build directory
+      - Ensure following files are in the output build directory
 
-                 $ ls calixto-images/versa256/buildroot-image/eMMC-ethflasher/
+          $ ls calixto-images/versa256/buildroot-image/eMMC-ethflasher/
 
                 - am335x-calixto-nxt.dtb
                 - flasher.sh
                 - rootfs.tar
                 - zImage
 
-            - Copy all files to tftpboot folder in your host
+       - Copy all files to tftpboot folder in your host
 
                  $ cp calixto-images/versa256/buildroot-image/eMMC-ethflasher/* /tftpboot/
 
-            - Connect ethernet cable to target board
-            - After completion of flashing restart the board
+       - Connect ethernet cable to target board
+       - After completion of flashing restart the board
 
 ### NFS
 
