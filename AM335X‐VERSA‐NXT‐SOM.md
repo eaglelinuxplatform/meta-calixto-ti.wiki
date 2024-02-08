@@ -28,6 +28,8 @@ Now run the script file to install basic packages required for building the imag
 > [!Note]
 > this script was tested for Ubuntu 20.04. You may have to manually install packages if Ubuntu 20.04 is not your distribution. 
 
+     $ chmod +x install_prerequisites.sh
+
      $ sudo ./install_prerequisites.sh 
 
      $ cd ../
