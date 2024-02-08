@@ -1,18 +1,20 @@
 ## 1. Host System Requirements
 
-Host machine running a GNU/Linux OS preferably Ubuntu 22.04
+Host machine 💻  running a GNU/Linux OS preferably Ubuntu 22.04
 
 > Please ensure you have git installed in your host machine
 
      $ sudo apt-get install git
 
-> Clone the yocto buildsystem into your host system.
+> Create buildsystem workspace
 
      $ cd /home/{USER}/                       #USER -- user name of the host machine
 
      $ mkdir calixto_workdir
-
+     
      $ cd calixto_workdir
+
+> Clone the yocto buildsystem into your host system.
 
      $ git clone -b kirkstone git://git.yoctoproject.org/poky.git
 
@@ -42,9 +44,9 @@ Now run the script file to install basic packages required for building the imag
 
 > [!Note]
 > Add the calixto-bsp (meta-calixto-ti) layer to the Yocto build configuration by appending the file conf/bblayers.conf as shown below. The provided sample path of the BSP layer serves as an example. Users should add the path where the calixto bsp layer (meta-calixto-ti) is cloned
-on their machine.)
+on their machine.
 
-     $ BBLAYERS += "/home/user/yocto/meta-calixto-ti"
+     $ BBLAYERS += "/home/user/calixto_wordir/meta-calixto-ti"
 
 > Configure MACHINE for which image has to build. Append file conf/local.conf like shown below
 
@@ -66,7 +68,9 @@ on their machine.)
 
 ## 3. Output Image Location
 
-The Images for Versa with DDR 256 SOM will be in following directory calixto-images/versa256/buildroot-image
+The Images for Versa with DDR 256 SOM will be in following directory 
+
+**calixto-images/versa256/buildroot-image**
 
 ## 4. Booting
 
@@ -263,30 +267,28 @@ $ cd -
 U-Boot# run reflash_spi
 U-Boot# reset
 
-# **Frequently Asked Questions**
+- - - 
+#  **Frequently Asked Questions**
 
-1. How to set custom MAC address to ethernet PHY on AM335x based SOMs?
+1. How to set a custom MAC address to the Ethernet PHY on AM335x based SOMs❓ 
+> Ans: Assume the MAC to be set is f0:ee:f1:54:35:09. You can set a custom MAC by executing the following command from the console
+>
+>     root@versa-nxt:~# fw_setenv ethaddr f0:ee:f1:54:35:09  
 
-Ans: Assume the MAC to be set is f0:ee:f1:54:35:09. You can set custom MAC by executing following command from console.
+2. If we don't plan to use the SD card slot on our custom board based on VERSA SOM, is there another way to flash the generated image into eMMC❓ 
+> Ans: Yes, please refer to the _**Flashing Image from Ethernet**_ section on this page.
 
-root@versa-nxt:~# fw_setenv ethaddr f0:ee:f1:54:35:09
+3. How to remove Linux kernel messages during booting (quiet boot)❓ 
+> Ans: Running the following command will remove all kernel-related messages other than errors from the console.
+>  
+>     root@versa-nxt:~# fw_setenv optargs quiet 
+> 
+>Please run the following command from console to enable it.
+>  
+>     root@versa-nxt:~# fw_setenv optargs 
 
-2. If we don't plan to use sd card slot in our custom board based on VERSA SOM. Is there another way to flash the generated image into eMMC?
-
-Ans: Yes, Please refer Flashing Image from Ethernet section in this page.
-
-3. How to remove linux kernel messages during booting (quiet boot)?
-
-Ans: Running following command will remove all kernel related messages other than errors from the console.
-
-root@versa-nxt:~# fw_setenv optargs quiet
-		
-Please run the following command from console to enable it.
-
-root@versa-nxt:~# fw_setenv optargs
-
-4. How to change bootdelay in u-boot
-
-Ans: The default bootdelay in u-boot is 3 seconds, one can remove the delay, (i.e set it to 0) by
-
-root@versa-nxt:~# fw_setenv bootdelay 0
+4. How to change bootdelay in u-boot❓ 
+> Ans: The default bootdelay in u-boot is 3 seconds, One can remove the delay , (i.e., set it to 0) by executing:
+>
+>     root@versa-nxt:~# fw_setenv bootdelay 0
+- - -
