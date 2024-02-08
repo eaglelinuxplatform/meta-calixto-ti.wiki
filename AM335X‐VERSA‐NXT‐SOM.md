@@ -40,7 +40,9 @@ Now run the script file to install basic packages required for building the imag
 
      $ source oe-init-build-env ../build
 
-Add calixto-bsp (meta-calixto-ti)layer to yocto build configuration. Append file conf/bblayers.conf like shown below (Here a sample path of bsp layer is given, User should add the path where calixto bsp layer(meta-calixto-ti) is cloned in their machine)
+> [!Note]
+> Add the calixto-bsp (meta-calixto-ti) layer to the Yocto build configuration by appending the file conf/bblayers.conf as shown below. The provided sample path of the BSP layer serves as an example. Users should add the path where the calixto bsp layer (meta-calixto-ti) is cloned
+on their machine.)
 
      $ BBLAYERS += "/home/user/yocto/meta-calixto-ti"
 
