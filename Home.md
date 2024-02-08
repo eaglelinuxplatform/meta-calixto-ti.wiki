@@ -15,3 +15,8 @@ Visit the website to explore all the features of our products:
 
 Visit the wiki for more information:
 - [Calixto Yocto BSP Wiki](https://bitbucket.org/calixtolinuxplatform/meta-calixto/wiki/Home)
+
+- - - 
+**The table below shows the feature set of these SOMs-**
+![SOM Table](https://github.com/csrpr/SOMs/blob/main/SOM_table.png)
+- - - 
