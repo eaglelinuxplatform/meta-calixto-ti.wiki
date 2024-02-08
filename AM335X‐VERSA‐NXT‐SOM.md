@@ -48,9 +48,13 @@ on their machine.
 
      $ BBLAYERS += "/home/user/calixto_wordir/meta-calixto-ti"
 
-> Configure MACHINE for which image has to build. Append file conf/local.conf like shown below
-
-     $ MACHINE = "am335x-versa-nxt256"
+> Configure MACHINE with DDR for which image has to build. Append file conf/local.conf like shown below
+     
+     $ MACHINE = "am335x-versa-nxt{DDR}"          #DDR --> 256, 512
+     
+> Example:
+>
+> $ MACHINE = "am335x-versa-nxt256"
 
 > Come out of build directory
 
@@ -58,13 +62,9 @@ on their machine.
 
 ## 2.  Building
 
-> Building sample image,
+> Building sample image in the following directory: **:~/calixto_wordir/poky/build/**
 
-     $ make clean
-
-     $ make am335x_versa_nxt256_defconfig
-
-     $ make
+    $ bitbake calixto-image-minimal
 
 ## 3. Output Image Location
 
