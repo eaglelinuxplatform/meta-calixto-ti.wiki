@@ -1,4 +1,4 @@
-## Host System Requirements
+## 1. Host System Requirements
 
 Host machine running a GNU/Linux OS preferably Ubuntu 22.04
 
@@ -54,7 +54,7 @@ on their machine.)
 
      $ cd ../
 
-## Building
+## 2.  Building
 
 > Building sample image,
 
@@ -64,13 +64,13 @@ on their machine.)
 
      $ make
 
-## Output Image Location
+## 3. Output Image Location
 
 The Images for Versa with DDR 256 SOM will be in following directory calixto-images/versa256/buildroot-image
 
-## Booting
+## 4. Booting
 
-### SD Card
+### 4.1 SD Card
 
 - First check whether following files are in the output directory
 	
@@ -97,7 +97,7 @@ The Images for Versa with DDR 256 SOM will be in following directory calixto-ima
 
 - Now insert the same SD Card to the slot in the board, power ONs
 
-### eMMC
+### 4.2 eMMC
 
 Inorder to use built in eMMC as rootfs location, first it has to flashed. The image can either be flashed after booting from SD Card. In situation where one doesn't have SD Card slot built in to their custom board, the image also can be flashed through ethernet.
 
@@ -149,7 +149,7 @@ Inorder to use built in eMMC as rootfs location, first it has to flashed. The im
        - Connect ethernet cable to target board
        - After completion of flashing restart the board
 
-### NFS
+### 4.3 NFS
 
         - On target set to boot from ethernet for flashing
 
@@ -194,7 +194,7 @@ Inorder to use built in eMMC as rootfs location, first it has to flashed. The im
         - Connect ethernet cable to target board
         - Restart the board
 
-## Configuring Kernel
+## 5.  Configuring Kernel
 
 Please go through board/calixto/versa-nxt/docs/Calixto-AM335x-VERSA-SOM-Data_Manual-V07.pdf for mapping SOM pin numbers to processor pins.Then,According to your need add and/or remove device tree entries from default device tree source file. TI Pin Mux tool can be used for generating dts entry for pins 
 
@@ -210,7 +210,7 @@ $ make
 
 $  cp output/build/linux-4.1.18/.config board/calixto/versa-nxt/linux-calixto_4.1.18/calixto_nxt_linux_defconfig
 
-## Configuring rootfs
+## 6. Configuring rootfs
 
 > First build image with your customization using menuconfig 
 
@@ -221,7 +221,7 @@ $ make
 
 $ cp .config configs/custom_imagename_defconfig
 
-## Building Applications
+## 7.  Building Applications
 
 > Before starting to build set cross compiler definitions
 > For setting cross compiler path, change buildroot_path variable in buildroot/board/calixto/am335x/compiler_settings.sh
@@ -239,7 +239,7 @@ Note:- Please go through sample applications in the below repository
 
  $ git clone https://calixtolinuxplatform@bitbucket.org/calixtolinuxplatform/linux-sampleapps.git
 
-## Updating Bootloader
+## 8. Updating Bootloader
 
 > Calixto Versa SOMs are preloaded with latest u-boot. Calixto may do some feature enhancement in u-boot. To use the latest version of u-boot, On target set to boot from SD card and set boot delay so that we can get into u-boot prompt 
 
@@ -263,7 +263,7 @@ $ cd -
 U-Boot# run reflash_spi
 U-Boot# reset
 
-# Frequently Asked Questions
+# **Frequently Asked Questions**
 
 1. How to set custom MAC address to ethernet PHY on AM335x based SOMs?
 
