@@ -7,14 +7,14 @@ This Wiki Page will guide you through the following:
 - Booting the image from different interfaces such as NAND, SD card, or eMMC
 - Building applications for the Calixto SOM
 
-> [!important]
-Currently, Calixto supports the following System-on-Modules (SOMs) on Yocto:
+
+At Present, Calixto supports the following Products: SOMs, Gateways on Yocto:
 - [AM335X-VERSA-NXT-SOM](https://github.com/eaglelinuxplatform/meta-calixto-ti/wiki/AM335X%E2%80%90VERSA%E2%80%90NXT%E2%80%90SOM)
 
-> [!Tip]       
+      
 Visit the website to explore all the features of our products: 
 - [Calixto Products](https://www.calixtosystems.com/?product_cat=system-on-module-powerful-faster-to-market)
 
-> [!Tip] 
+ 
 Visit the wiki for more information:
 - [Calixto Yocto BSP Wiki](https://bitbucket.org/calixtolinuxplatform/meta-calixto/wiki/Home)
