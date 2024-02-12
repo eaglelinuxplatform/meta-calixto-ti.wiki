@@ -1,76 +1,79 @@
 ## 1. Host System Requirements
 
-Host machine 💻  running a GNU/Linux OS preferably Ubuntu 22.04
+Host machine running a GNU/Linux OS preferably Ubuntu 22.04
 
-> Please ensure you have git installed in your host machine
+>Please ensure you have git installed in your host machine
 
      $ sudo apt-get install git
 
-> Create buildsystem workspace
+>Create buildsystem workspace
 
-     $ cd /home/{USER}/                       #USER -- user name of the host machine
+     $ cd /home/{USER}/                                      #USER --> user name of the host machine
 
      $ mkdir calixto_workdir
      
      $ cd calixto_workdir
 
-> Clone the yocto buildsystem into your host system.
+>Clone the yocto buildsystem into your host system.
 
      $ git clone -b kirkstone git://git.yoctoproject.org/poky.git
 
-> Now clone calixto BSP layer
+>Now clone calixto BSP layer
 
      $ git clone -b kirkstone  https://github.com/eaglelinuxplatform/meta-calixto-ti.git
 
-> Enter into calixto directory
+>Enter into calixto directory
 
      $ cd meta-calixto-ti
 
-Now run the script file to install basic packages required for building the images.
-> [!Note]
-> this script was tested for Ubuntu 20.04. You may have to manually install packages if Ubuntu 20.04 is not your distribution. 
+>Now run the script file is **install_prerequisites.sh** to install basic packages required for building the images.
 
-     $ chmod +x install_prerequisites.sh
+>[!Note]
+>This script was tested for Ubuntu 22.04. You may have to manually install packages if Ubuntu 22.04 is not your distribution. 
 
      $ sudo ./install_prerequisites.sh 
 
      $ cd ../
 
-> Create yocto build directory
+>Create yocto build directory
 
      $ cd poky
 
      $ source oe-init-build-env ../build
 
+>Add the calixto-bsp (**meta-calixto-ti**) layer to the Yocto build configuration by appending the file **conf/bblayers.conf** as shown below. The provided sample **path** of the BSP layer serves as an example. Users should add the path where the calixto bsp (**meta-calixto-ti**) layer is cloned on their machine.
+
+     $ BBLAYERS += "/home/user/calixto_workdir/meta-calixto-ti"         #user --> user name of the host machine
+
+>Configure MACHINE with DDR for which image has to build. Append file **conf/local.conf** like shown below
+     
+     $ MACHINE = "am335x-versa-nxt{DDR}"                                              #DDR --> 256, 512
+     
 > [!Note]
-> Add the calixto-bsp (meta-calixto-ti) layer to the Yocto build configuration by appending the file conf/bblayers.conf as shown below. The provided sample path of the BSP layer serves as an example. Users should add the path where the calixto bsp layer (meta-calixto-ti) is cloned
-on their machine.
-
-     $ BBLAYERS += "/home/user/calixto_wordir/meta-calixto-ti"
-
-> Configure MACHINE with DDR for which image has to build. Append file conf/local.conf like shown below
-     
-     $ MACHINE = "am335x-versa-nxt{DDR}"          #DDR --> 256, 512
-     
-> [!Tip]
+>
+> Example:
 >
 > $ MACHINE = "am335x-versa-nxt256"
 
-> Come out of build directory
+>Go back to **build** directory
 
      $ cd ../
 
 ## 2.  Building
 
-> Building sample image in the following directory: **:~/calixto_wordir/poky/build/**
+>Building sample image in the following directory: 
+
+    $ cd  calixto_workdir/poky/build/
+
+>Then using the below command, run 'bitbake < target >':
 
     $ bitbake calixto-image-minimal
 
 ## 3. Output Image Location
 
-The Images for Versa with DDR 256 SOM will be in following directory 
+>The Images for versa with DDR 256 SOM will be in following directory: 
 
-**calixto_workdir/poky/build/tmp/deploy/images/am335x-versa-nxt256**
+    $ cd calixto_workdir/poky/build/tmp/deploy/images/am335x-versa-nxt256
 
 ## 4. Booting
 
@@ -78,21 +81,21 @@ The Images for Versa with DDR 256 SOM will be in following directory
 
 > [!IMPORTANT]
 > First check whether following files are in the output directory
-	
-  -  **create-sdcard-boot.sh**
-
-  -  **MLO**
-
-  -  **MLO.byteswap**
-
-  -  **u-boot.img**
-
-  -  **rootfs.tar**
-
-
+> 	
+>   - [x]  **create-sdcard-boot.sh**
+> 
+>   - [x]  **MLO**
+> 
+>   - [x]  **MLO.byteswap**
+>
+>   - [x]  **u-boot.img**
+> 
+>   - [x] **rootfs.tar**
+>
+>
          $ ls calixto-images/versa256/buildroot-image/SD_Card/
 	
-- Insert SD Card in to the host system :computer:  and prepare SD Card
+- Insert SD Card in to the host system and prepare SD Card
 
          $ cd calixto-images/versa256/buildroot-image/SD_Card
 
@@ -104,7 +107,7 @@ The Images for Versa with DDR 256 SOM will be in following directory
 
 ### 4.2 eMMC
 
-In order to use built in eMMC as rootfs location, first it has to flashed. The image can either be flashed after booting from SD Card. In situation where one doesn't have SD Card slot built in to their custom board, the image also can be flashed through ethernet.
+In order to use built in eMMC as rootfs location, first it has to flashed. The image can either be flashed after booting from SD Card. In situation where one doesn't have SD Card slot built in to their custom board, the image also can be flashed through Ethernet.
 > 
 >- Flashing Image from SD Card
 >
@@ -117,18 +120,18 @@ In order to use built in eMMC as rootfs location, first it has to flashed. The i
 >
 >- Flashing Image from Ethernet
 >
->     - On target set to boot from ethernet for flashing
+>   - On target set to boot from Ethernet for flashing
 >
           root@versa-nxt:~# fw_setenv boot_targets flasher
 >
->    - It can be set from u-boot prompt by
+>   - It can be set from u-boot prompt by
 > 
           U-Boot# setenv boot_targets flasher
           U-Boot# saveenv
           U-Boot# boot
 >
->     - Setup a tftp Server in the host machine
->     - Change ethernet IPv4 Settings in the host machine
+>   - Setup a tftp Server in the host machine
+>   - Change Ethernet IPv4 Settings in the host machine
 >
 >         - Open Network Connections Window(Go to VPN Connections->Configure VPN)
 >
@@ -136,9 +139,9 @@ In order to use built in eMMC as rootfs location, first it has to flashed. The i
 >
 >         - Change Method in IPv4 Setting as Shared to Other Computers and Save 
 >
->     - Restart the host machine
+>   - Restart the host machine
 >
->     - Ensure following files are in the output build directory
+>   - Ensure following files are in the output build directory
 
           $ ls calixto-images/versa256/buildroot-image/eMMC-ethflasher/
 
@@ -150,13 +153,13 @@ In order to use built in eMMC as rootfs location, first it has to flashed. The i
 
                 - zImage
 
->      - Copy all files to tftpboot folder in your host
+>   - Copy all files(_am335x-calixto-nxt.dtb, flasher.sh, rootfs.tar, zImage_) to tftpboot folder in your host
 
                  $ cp calixto-images/versa256/buildroot-image/eMMC-ethflasher/* /tftpboot/
 
->      - Connect ethernet cable to target board
+>   - Connect Ethernet cable to target board
 >
->       - After completion of flashing restart the board
+>   - After completion of flashing restart the board
 
 ### 4.3 NFS
 
@@ -172,7 +175,7 @@ In order to use built in eMMC as rootfs location, first it has to flashed. The i
 >
 > - Setup a tftp Server in the host machine
 > - Setup a NFS Server in the host machine
-> - Change ethernet IPv4 Settings in the host machine
+> - Change Ethernet IPv4 Settings in the host machine
 > 
 >      - Open Network Connections Window(Go to VPN Connections->Configure VPN)
 >  
@@ -192,17 +195,19 @@ In order to use built in eMMC as rootfs location, first it has to flashed. The i
 
       - zImage
 
-> - Copy all files to tftpboot folder in your host
+> - Copy all files(_am335x-calixto-nxt.dtb, rootfs.tar & zImage_) to tftpboot folder in your host
 
        $ cp calixto-images/versa256/buildroot-image/nfs/zImage /tftpboot/
+
        $ cp calixto-images/versa256/buildroot-image/nfs/am335x-calixto-nxt.dtb /tftpboot/
 
 > - Extract rootfs in your host
 
        $ rm -rf /export/rootfs/*
+
        $ tar -xf calixto-images/versa256/buildroot-image/nfs/rootfs.tar -C /export/rootfs/
 
-> - Connect ethernet cable to target board
+> - Connect Ethernet cable to target board
 > - Restart the board
 
 ## 5.  Configuring Kernel
@@ -223,7 +228,7 @@ Please go through _**board/calixto/versa-nxt/docs/Calixto-AM335x-VERSA-SOM-Data_
 
     $  cp output/build/linux-4.1.18/.config board/calixto/versa-nxt/linux-calixto_4.1.18/calixto_nxt_linux_defconfig
 
-## 6. Configuring rootfs
+< ! ## 6. Configuring rootfs >
 
 >First build image with your customization using menuconfig 
 
