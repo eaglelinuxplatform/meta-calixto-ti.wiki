@@ -227,20 +227,22 @@ Please go through _**board/calixto/versa-nxt/docs/Calixto-AM335x-VERSA-SOM-Data_
 >Test the image with new kernel on the target board and if everything is working as you wished it to be, save the kernel configuration file 
 
     $  cp output/build/linux-4.1.18/.config board/calixto/versa-nxt/linux-calixto_4.1.18/calixto_nxt_linux_defconfig
+<!-- ------------------------------------------------------------------------------------------------------------------------  -->
+<!-- 6. Configuring rootfs: This content will not appear in the rendered Markdown -->
+<!-- ## 6. Configuring rootfs -->
 
-< ! ## 6. Configuring rootfs >
+<!-- >First build image with your customization using menuconfig -->
 
->First build image with your customization using menuconfig 
+<!-- $ make menuconfig -->
 
-    $ make menuconfig
+<!-- $ make -->
 
-    $ make
+<!-- >Test the image on the target board and if everything is fine save the configuration for future use. -->
 
->Test the image on the target board and if everything is fine save the configuration for future use. 
+<!-- $ cp .config configs/custom_imagename_defconfig -->
 
-    $ cp .config configs/custom_imagename_defconfig
-
-## 7.  Building Applications
+<!-- ------------------------------------------------------------------------------------------------------------------------  -->
+## 6.  Building Applications
 
 >Before starting to build set cross compiler definitions
 >For setting cross compiler path, change buildroot_path variable in buildroot/board/calixto/am335x/compiler_settings.sh
@@ -259,7 +261,7 @@ Please go through _**board/calixto/versa-nxt/docs/Calixto-AM335x-VERSA-SOM-Data_
 
     $ git clone https://calixtolinuxplatform@bitbucket.org/calixtolinuxplatform/linux-sampleapps.git
 
-## 8. Updating Bootloader
+## 7. Updating Bootloader
 
 >Calixto Versa SOMs are preloaded with latest u-boot. Calixto may do some feature enhancement in u-boot. To use the latest version of u-boot, On target set to boot from SD card and set boot delay so that we can get into u-boot prompt 
 
