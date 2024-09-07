@@ -13,10 +13,8 @@
 
 >Create a work directory    
  
-    mkdir calixto_workdir 
-> 
-    cd calixto_workdir
-
+    mkdir calixto_workdir && cd calixto_workdir
+    
 
 >[!Note]
 >
@@ -84,7 +82,7 @@
 ### 4.1 SD Card
 > 
 > [!IMPORTANT]
-> First check whether following files are in the calixto-images directory(calixto_workdir/calixto-images/<MACHINE>/sdcard)
+> First check whether following files are in the calixto-images location
 > 	
 >   - [x]  **create-sdcard-boot.sh**
 > 
