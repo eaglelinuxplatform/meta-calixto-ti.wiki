@@ -124,13 +124,13 @@ To utilize the built-in eMMC as the **rootfs** location, it must first be flashe
 >   - After completion of flashing, Power OFF, Remove SD Card and Power ON. 
 
 
-## **Board power up and booting** ##
+## 5. **Board power up and booting** ##
 
    > Connect 12V DC power supply to J1 connector, Connect USB cable on serial interface J3
 
 ```
 Uart settings
------------------------------------
+--------------------
 Baud rate : 115200
 Data bits : 8
 parity    : None
@@ -139,7 +139,7 @@ Stop bits : 1
 
 ```
 Login details
------------------------------------
+---------------------
 Root Username : root 
 
 ```
