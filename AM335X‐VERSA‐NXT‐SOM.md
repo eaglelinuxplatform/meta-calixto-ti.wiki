@@ -121,8 +121,24 @@ To utilize the built-in eMMC as the **rootfs** location, it must first be flashe
 >
 >   - After completion of flashing, Power OFF, Remove SD Card and Power ON. 
 
+## 5. Generate SDK for Application Development
 
-## 5. **Board power up and booting** ##
+### 5.1 Create the SDK
+
+>Navigate to the working directory, follow the **Setup the Environment** steps, and run the command to create SDK.
+
+    bitbake -c populate_sdk calixto-image-minimal
+
+### 5.2 Install the SDK
+
+>Execute the SDK installation script and select the appropriate installation directory. (Default: /opt/poky/).
+
+    cd calixto_workdir/build/tmp/deploy/sdk/
+>
+    ./poky-glibc-x86_64-calixto-image-minimal-cortexa8hf-neon-am335x-versa-nxt512-toolchain-4.0.26.sh
+
+
+## 6. **Board power up and booting** ##
 
    > Connect 12V DC power supply to J1 connector, Connect USB cable on serial interface J3
 
