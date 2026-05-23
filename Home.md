@@ -10,6 +10,7 @@ This Wiki Page will guide you through the following:
 
 At Present, Calixto supports the following Products: SOMs, Gateways on Yocto:
 - [AM335X-VERSA-NXT-SOM](https://github.com/eaglelinuxplatform/meta-calixto-ti/wiki/AM335X%E2%80%90VERSA%E2%80%90NXT%E2%80%90SOM)
+- [AM62L-STAMP-SOM](https://github.com/eaglelinuxplatform/meta-calixto-ti/wiki/AM62L%E2%80%90STAMP%E2%80%90SOM)
 
       
 Visit the website to explore all the features of our products: 
