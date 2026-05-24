@@ -10,10 +10,23 @@
 
     sudo apt-get install git
 
->Create a work directory    
+>Clone work directory repository    
  
-    mkdir calixto_workdir && cd calixto_workdir
-    
+    git clone https://git.ti.com/git/arago-project/oe-layersetup.git calixto_workdir
+>
+    cd calixto_workdir
+   
+>[!Note]
+>
+>Select the required `OECONFIG-FILE` variable from the table and use it in the Yocto layer configuration command. 
+
+   | Yocto Release | oeconfig-file Version | `OECONFIG-FILE` |
+   | :--- | :--- | :--- |
+   | Scarthgap | 11.01.16.13 | `processor-sdk-scarthgap-11.01.16.13-config.txt` |
+ 
+>Configure Yocto layers.
+
+    ./oe-layertool-setup.sh -f configs/processor-sdk/<OECONFIG-FILE>
 
 >[!Note]
 >
@@ -21,15 +34,12 @@
 
    | Yocto Release Name | Yocto Release Number | `YOCTO-VERSION` |
    | :--- | :--- | :--- |
-   | Dunfell | 3.1 | `dunfell` |
-   | Kirkstone | 4.0 | `kirkstone` |
-
->Clone poky repository.
-
-    git clone -b {YOCTO-VERSION} git://git.yoctoproject.org/poky.git
+   | Scarthgap | 5.0 | `scarthgap` |
 
 >Clone Calixto's Meta Layer.
 
+    cd sources
+>
     git clone -b {YOCTO-VERSION}  https://github.com/eaglelinuxplatform/meta-calixto-ti.git
 
 >Install the packages required for building the images
@@ -38,25 +48,20 @@
 >
     sudo ./install_prerequisites.sh 
 >
-    cd ../
-
->Setup the environment and Create yocto **build** directory.
-
-    cd poky
+    cd ../../build
 >
-    source oe-init-build-env ../build
+    . conf/setenv
 
->Add Calixto's Meta Layer to Yocto build system configuration 
+>Add Calixto's Meta Layer to Yocto build system configuration
 
-     bitbake-layers add-layer ../meta-calixto-ti/                
+    bitbake-layers add-layer ../sources/meta-calixto-ti                
 
 >Select the machine form the table and update the configuration in the **conf/local.conf** file.
 
    | MACHINE | Details |
    | :--- | :--- |
-   | `am335x-versa-nxt256` | 256MB DDR3 |
-   | `am335x-versa-nxt512` | 512MB DDR3 |
-   | `am335x-versa-nxt1024` | 1024MB DDR3 |
+   | `am62l-stamp-1gb` | 1GB LPDDR4 |
+   | `am62l-stamp-2gb` | 2GB LPDDR4 |
 
 ## 2.  Building the Reference Image
 
