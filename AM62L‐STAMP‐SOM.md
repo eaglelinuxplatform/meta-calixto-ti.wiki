@@ -95,29 +95,12 @@
 ### 4.1 SD Card
 > 
 > [!IMPORTANT]
-> First check whether following files are in the calixto-images location
+> First check whether following file in the image location
 > 	
->   - [x]  **create-sdcard-boot.sh**
-> 
->   - [x]  **MLO**
-> 
->   - [x]  **MLO.byteswap**
->
->   - [x]  **u-boot.img**
+> `<YOCTO-IMAGE>-<MACHINE>.rootfs-<TIMESTAMP>.wic.xz`
 > 
 
-
-    ls calixto_workdir/calixto-images/<MACHINE>/sdcard/
-
->Copy the rootfs to calixto-images folder
-
-    cd calixto_workdir/calixto-images/<MACHINE>/sdcard
->
-    cp ../../../build/tmp/deploy/images/<MACHINE>/calixto-image-minimal-<MACHINE>-<TIMESTAMP>.rootfs.tar rootfs.tar 
-
->Insert SD Card in to the host system and prepare SD Card
-
-     ./create-sdcard-boot.sh
+>Use `balenaEtcher` or `Win32 Disk Imager` to write the wic image into SD Card
  
 >Now insert the same SD Card to the slot in the board, power ON.
 
@@ -135,7 +118,7 @@
 
     cd calixto_workdir/build/deploy-ti/sdk/
 >
-    ./poky-glibc-x86_64-<YOCTO-IMAGE>-cortexa8hf-neon-<MACHINE>-toolchain-4.0.26.sh
+    ./poky-glibc-x86_64-<YOCTO-IMAGE>-cortexa8hf-neon-<MACHINE>-toolchain-<VERSION>.sh
 
 
 ## 6. **Board power up and booting** ##
