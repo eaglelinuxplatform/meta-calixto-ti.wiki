@@ -118,7 +118,6 @@
 
     cd calixto_workdir/build/deploy-ti/sdk/
 >
-    ./poky-glibc-x86_64-<YOCTO-IMAGE>-cortexa8hf-neon-<MACHINE>-toolchain-<VERSION>.sh
 
 
 ## 6. **Board power up and booting** ##
