@@ -56,7 +56,7 @@
 
     bitbake-layers add-layer ../sources/meta-calixto-ti                
 
->Select the machine form the table and update the configuration in the **conf/local.conf** file.
+>Select the required machine from the table below and update the corresponding configuration under "Machine Selection" in the **conf/local.conf** file. 
 
    | MACHINE | Details |
    | :--- | :--- |
