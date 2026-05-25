@@ -67,19 +67,28 @@
 
 >Setup the environment: 
 
-    cd  calixto_workdir/poky
+    cd  build
 >
-    source oe-init-build-env ../build
+    . conf/setenv
+
+>[!Note]
+>
+>Select the required `YOCTO-IMAGE` variable from the table and use it in the bitbake commands. 
+
+   | Image Name | `YOCTO-IMAGE` | Description |
+   | :--- | :--- | :--- |
+   | Base Image | `calixto-base-image` | Minimal Target Filesystem |
+   | Default Image | `calixto-default-image` | Target Filesystem |
 
 >Run the bitbake command to initiate the build process
 
-    bitbake calixto-image-minimal
+    bitbake <YOCTO-IMAGE>
 
 ## 3. Output Image Location
 
 >Yocto Generated Images will be in the following directory: 
 
-    ls calixto_workdir/build/tmp/deploy/images/<MACHINE>
+    ls calixto_workdir/build/deploy-ti/images/<MACHINE>
 
 ## 4. Booting
 
@@ -112,39 +121,26 @@
  
 >Now insert the same SD Card to the slot in the board, power ON.
 
-### 4.2 eMMC
->
-To utilize the built-in eMMC as the **rootfs** location, it must first be flashed. The image can either be flashed after booting from an SD Card. In situations where one doesn't have an SD card slot built into their custom board, the image can also be flashed through Ethernet.
-> 
->- Flashing Image from SD Card.
->
->   - Boot from SD Card as described in the previous section. Then run following script in the target board.
->
-          root@am335x-versa-nxt:~# cd /etc/
-          root@am335x-versa-nxt:/etc# ./flash_emmc.sh
->
->   - After completion of flashing, Power OFF, Remove SD Card and Power ON. 
-
 ## 5. Generate SDK for Application Development
 
 ### 5.1 Create the SDK
 
 >Navigate to the working directory, follow the **Setup the Environment** steps, and run the command to create SDK.
 
-    bitbake -c populate_sdk calixto-image-minimal
+    bitbake -c populate_sdk <YOCTO-IMAGE>
 
 ### 5.2 Install the SDK
 
 >Execute the SDK installation script and select the appropriate installation directory. (Default: /opt/poky/).
 
-    cd calixto_workdir/build/tmp/deploy/sdk/
+    cd calixto_workdir/build/deploy-ti/sdk/
 >
-    ./poky-glibc-x86_64-calixto-image-minimal-cortexa8hf-neon-am335x-versa-nxt512-toolchain-4.0.26.sh
+    ./poky-glibc-x86_64-<YOCTO-IMAGE>-cortexa8hf-neon-<MACHINE>-toolchain-4.0.26.sh
 
 
 ## 6. **Board power up and booting** ##
 
-   > Connect 12V DC power supply to J1 connector, Connect USB cable on serial interface J3
+   > Connect 12V DC power supply to J5 connector, Connect USB cable on serial interface J6
 
 ```
 Uart settings
