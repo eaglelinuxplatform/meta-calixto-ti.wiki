@@ -60,6 +60,8 @@
 
    | MACHINE | Details |
    | :--- | :--- |
+   | `am62l-stamp-256mb` | 256MB LPDDR4 |
+   | `am62l-stamp-512mb` | 512MB LPDDR4 |
    | `am62l-stamp-1gb` | 1GB LPDDR4 |
    | `am62l-stamp-2gb` | 2GB LPDDR4 |
 
